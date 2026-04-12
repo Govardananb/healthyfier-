@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healthyfier - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#fbbc00",
+                    "secondary-fixed-dim": "#7dd2f3",
+                    "tertiary-container": "#956e00",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-fixed": "#86f8c9",
+                    "surface-container-highest": "#e1e3e2",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#008560",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eceeed",
+                    "surface-container-low": "#f2f4f3",
+                    "on-primary-fixed": "#002115",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8faf9",
+                    "surface": "#f8faf9",
+                    "primary": "#00694c",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d8dada",
+                    "on-background": "#191c1c",
+                    "on-primary-fixed-variant": "#00513a",
+                    "on-surface-variant": "#3d4943",
+                    "on-secondary-container": "#00627b",
+                    "secondary": "#006782",
+                    "on-secondary-container": "#001f29",
+                    "on-primary-container": "#f5fff7",
+                    "inverse-primary": "#68dbae",
+                    "on-secondary-fixed": "#001f29",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eff1f0",
+                    "secondary-fixed": "#baeaff",
+                    "surface-tint": "#006c4e",
+                    "surface-variant": "#e1e3e2",
+                    "surface-container-high": "#e6e9e8",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary": "#765700",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "inverse-surface": "#2e3131",
+                    "secondary-container": "#88ddff",
+                    "background": "#f8faf9",
+                    "on-surface": "#191c1c",
+                    "primary-fixed-dim": "#68dbae",
+                    "outline-variant": "#bccac1",
+                    "outline": "#6d7a73",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdfa0",
+                    "on-tertiary-fixed": "#261a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans", "sans-serif"],
+                    "body": ["Plus Jakarta Sans", "sans-serif"],
+                    "label": ["Plus Jakarta Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-md">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a friendly young man with short dark hair and a neat beard smiling in soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgVgTBBesbRLLyEN9l5DO2W_Xk6im1immlUKG9jI0cbICwlIeZ7H4LvMS7xXb9rj332tYGJja4cDqlXXfPJzk_JOu9c8RVBJh6bOuFiWVdl6E60AVjIDmE_XSJ0UAe_ASyYRt9CgrzZbzsyN3DY7p30p-dPWjN388h3tTxq9YbnpjmUA9n5t603ZppwV-l1SCMrMjNqKKdkK8mhfpzSBmHcsBKDtqsQNErbFhWt50CyAVStXP136GIScKS9DwKRRCMBniV9WDPNrI9"/>
+</div>
+<span class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 font-['Plus_Jakarta_Sans'] tracking-tight">Healthyfier</span>
+</div>
+<button class="text-emerald-600 dark:text-emerald-400 hover:opacity-80 transition-opacity scale-95 active:duration-150">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-screen-md mx-auto">
+<!-- Greeting Section -->
+<section class="mb-10">
+<h1 class="text-4xl font-extrabold tracking-tight mb-1 text-on-surface">Good morning, Alex</h1>
+<p class="text-on-surface-variant font-medium opacity-70">Monday, October 23</p>
+</section>
+<!-- Calorie Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+<!-- Calorie Ring Card -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center justify-center relative overflow-hidden">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Progress Circle SVG -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-low" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="165.87" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-4xl font-extrabold text-on-surface leading-none">1,420</span>
+<span class="text-sm font-bold text-on-surface-variant tracking-wider mt-1">/ 2,000 kcal</span>
+</div>
+</div>
+<p class="mt-6 text-on-surface-variant font-semibold text-sm uppercase tracking-widest">Daily Goal Progress</p>
+</div>
+<!-- Macros and Stats -->
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl flex-1 flex flex-col justify-between">
+<span class="text-sm font-bold text-on-surface-variant uppercase tracking-widest">Macronutrients</span>
+<div class="space-y-4 mt-4">
+<!-- Protein Pill -->
+<div class="flex items-center justify-between bg-primary-container/10 p-3 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 rounded-full bg-primary-container"></div>
+<span class="font-bold text-primary">Protein</span>
+</div>
+<span class="font-mono font-bold text-primary">92g</span>
+</div>
+<!-- Carbs Pill -->
+<div class="flex items-center justify-between bg-secondary-container/20 p-3 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 rounded-full bg-secondary"></div>
+<span class="font-bold text-secondary">Carbs</span>
+</div>
+<span class="font-mono font-bold text-secondary">145g</span>
+</div>
+<!-- Fat Pill -->
+<div class="flex items-center justify-between bg-tertiary-fixed/30 p-3 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 rounded-full bg-tertiary"></div>
+<span class="font-bold text-tertiary">Fat</span>
+</div>
+<span class="font-mono font-bold text-tertiary">48g</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Meal List Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold text-on-surface">Today's Meals</h2>
+<button class="text-primary font-bold text-sm tracking-wide">See All</button>
+</div>
+<div class="space-y-4">
+<!-- Breakfast -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 transition-transform active:scale-98">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Overhead view of a healthy breakfast bowl with avocado toast and a poached egg on a minimalist white plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0OvpcZRTGTdlmIoobN2qse4c8ffQVI_MYAdIDs5QdTovgWsjQvRKbi9Q0c0FqbUCqs1BOSZX-7uMEWNwJfJ5_LTH6h-XTxUV27RendYvteVetliIeYgdMSy8Z4jOeInM1kZo0kU8mTgr1qS7ivU2h5nl59-yG3fUfjAhMtx-lXR0mSx5Bxs9YIdu2yCoCT3lSzJJ-41knEBB0pxb-OfsBOlE0eXmIq6CINLHnjkNlmM_FR3GmfHklQiD0ZCkfu9LjQMeWcdoXzNPX"/>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-on-surface">Breakfast</h3>
+<p class="text-sm text-on-surface-variant font-medium">8:30 AM • Avocado Toast</p>
+</div>
+<div class="text-right">
+<span class="block font-extrabold text-primary">450</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">kcal</span>
+</div>
+</div>
+<!-- Lunch -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 transition-transform active:scale-98">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Vibrant mediterranean salad bowl with grilled chicken, chickpeas, and fresh vegetables on a white table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ2vkmGMx1ktDSG5p7kSTEPjoqm3RBywriobfXYQGSFnZkzRzNHnDB8eIExQsaNQ68sfje-3FFF3bqZ1B-9qjKUwVjdz9emEH_iZOdATvg3EI6P2abAsu5DbXYCVw80fxF2mX65PlJ5j9KaKaZuuc2OVHQck1IQ-P_M-dcwn0rVAs92z9JWR6A1gqYh30tMPJMARxaXDqNe5agLZtbvOYwbGUTAJpbW79BTGQZRgx7X_75q4Dnyn9AY28EXLD34D4Ri_W13PfsTSvE"/>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-on-surface">Lunch</h3>
+<p class="text-sm text-on-surface-variant font-medium">1:00 PM • Mediterranean Bowl</p>
+</div>
+<div class="text-right">
+<span class="block font-extrabold text-primary">620</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">kcal</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Scan food -->
+<div class="fixed bottom-28 left-0 w-full flex justify-center pointer-events-none">
+<button class="pointer-events-auto bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-full flex items-center gap-3 shadow-xl transition-all scale-100 active:scale-95 hover:brightness-110">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-bold tracking-tight">Scan food</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full bg-white/80 dark:bg-emerald-950/80 backdrop-blur-md rounded-t-3xl z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-around items-center px-4 pt-2 pb-8 max-w-screen-xl mx-auto">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-200 rounded-2xl px-5 py-2 scale-90 active:duration-200 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home_app_logo" style="font-variation-settings: 'FILL' 1;">home_app_logo</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Scan -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 scale-90 active:duration-200 hover:text-emerald-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Scan</span>
+</a>
+<!-- Progress -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 scale-90 active:duration-200 hover:text-emerald-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Progress</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 scale-90 active:duration-200 hover:text-emerald-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

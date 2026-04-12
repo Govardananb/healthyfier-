@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healthyfier - Activity Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#3d4943",
+                    "on-surface": "#191c1c",
+                    "background": "#f8faf9",
+                    "inverse-primary": "#68dbae",
+                    "primary-container": "#008560",
+                    "inverse-surface": "#2e3131",
+                    "primary-fixed": "#86f8c9",
+                    "on-secondary-fixed": "#001f29",
+                    "error": "#ba1a1a",
+                    "primary": "#00694c",
+                    "surface-variant": "#e1e3e2",
+                    "on-primary-fixed": "#002115",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8faf9",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "secondary": "#006782",
+                    "outline": "#6d7a73",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-fixed-dim": "#fbbc00",
+                    "on-tertiary-fixed": "#261a00",
+                    "on-background": "#191c1c",
+                    "surface-bright": "#f8faf9",
+                    "on-primary-fixed-variant": "#00513a",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#bccac1",
+                    "surface-dim": "#d8dada",
+                    "on-primary-container": "#f5fff7",
+                    "primary-fixed-dim": "#68dbae",
+                    "secondary-fixed": "#baeaff",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary-fixed": "#ffdfa0",
+                    "surface-tint": "#006c4e",
+                    "surface-container-low": "#f2f4f3",
+                    "surface-container-highest": "#e1e3e2",
+                    "secondary-container": "#88ddff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eff1f0",
+                    "tertiary-container": "#956e00",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#00627b",
+                    "surface-container": "#eceeed",
+                    "secondary-fixed-dim": "#7dd2f3",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#765700",
+                    "surface-container-high": "#e6e9e8",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tap-highlight-none { -webkit-tap-highlight-color: transparent; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-md flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-2xl font-bold tracking-tight text-emerald-800 dark:text-emerald-300">Healthyfier</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="minimalist professional headshot avatar of a young man with glasses on a clean teal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV91mddI2UIkbQI8wC6VOhg-ceSsOIByO2lYeNI_UxHnly3pKPbU1Y1AXAPFpR0yLzs5dFVcE-Fkk0a42XIXKQhcVzHgcb7GNn1uvz9_lN7-wmyBeJXm6rLXsE4jDiIov8MpRtXjt3oVmoM44w_SwMarFpLSDD4YWqt8TmixPl-D74XTV86Ru1tjzatLm_siUk31i8qwm5MdMTqMuREf_wQpMd-90zS_WHNCuksuZghYBKTD9ZYpt6GiBGGxD2QQjZ4LCDI8k1RSw4"/>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto">
+<!-- Editorial Header -->
+<header class="mb-8">
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Activity Calendar</h2>
+<p class="text-on-surface-variant/70 font-medium">Your wellness journey at a glance.</p>
+</header>
+<!-- Calendar Card -->
+<section class="bg-surface-container-lowest rounded-3xl p-6 mb-8 border border-outline-variant/15">
+<div class="flex justify-between items-center mb-8 px-2">
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-primary uppercase tracking-widest text-xs">October 2024</span>
+<span class="text-2xl font-bold">Monthly Grid</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">chevron_left</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Calendar Grid -->
+<div class="grid grid-cols-7 gap-y-6 text-center">
+<!-- Day Labels -->
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Mon</div>
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Tue</div>
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Wed</div>
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Thu</div>
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Fri</div>
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Sat</div>
+<div class="text-[10px] font-extrabold text-on-surface-variant/40 uppercase tracking-tighter">Sun</div>
+<!-- Previous Month Padding -->
+<div class="text-on-surface-variant/20 font-medium text-lg">30</div>
+<!-- Current Month Dates -->
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">1</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">2</span>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">3</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">4</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">5</span>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">6</span>
+</div>
+<!-- Week 2 -->
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">7</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">8</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">9</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<!-- Active Day Selection -->
+<div class="relative py-2 flex flex-col items-center">
+<div class="absolute inset-0 bg-primary rounded-2xl scale-90"></div>
+<span class="text-lg font-bold text-white relative z-10">10</span>
+<div class="w-1.5 h-1.5 rounded-full bg-white mt-1 relative z-10"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">11</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></div>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">12</span>
+</div>
+<div class="relative py-2 flex flex-col items-center">
+<span class="text-lg font-medium">13</span>
+</div>
+<!-- Week 3 -->
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">14</span></div>
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">15</span></div>
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">16</span></div>
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">17</span></div>
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">18</span></div>
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">19</span></div>
+<div class="relative py-2 flex flex-col items-center"><span class="text-lg font-medium">20</span></div>
+</div>
+</section>
+<!-- Stats Summary Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold tracking-tight">Stats for Oct 10</h3>
+<span class="text-sm font-semibold text-primary px-3 py-1 bg-primary-container/10 rounded-full">Selected</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Bento Style Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-[2rem] flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-white rounded-2xl shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30">north_east</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface-variant/60 uppercase tracking-widest text-[10px]">Total Calories</p>
+<h4 class="text-3xl font-extrabold text-on-surface">1,850 <span class="text-sm font-medium text-on-surface-variant">kcal</span></h4>
+</div>
+</div>
+<!-- Bento Style Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-[2rem] flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-white rounded-2xl shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="steps" style="font-variation-settings: 'FILL' 1;">steps</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30">trending_up</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface-variant/60 uppercase tracking-widest text-[10px]">Daily Steps</p>
+<h4 class="text-3xl font-extrabold text-on-surface">8,432 <span class="text-sm font-medium text-on-surface-variant">steps</span></h4>
+</div>
+</div>
+<!-- Detailed Macro List - Full Width -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/15 p-6 rounded-[2rem]">
+<p class="text-label-md font-bold text-on-surface-variant/60 uppercase tracking-widest text-[10px] mb-6">Macronutrient Split</p>
+<div class="flex flex-wrap gap-3">
+<div class="flex-1 min-w-[120px] bg-primary-container/10 p-4 rounded-2xl">
+<span class="block text-[10px] font-bold text-primary-container uppercase mb-1">Protein</span>
+<span class="text-xl font-bold">142g</span>
+<div class="w-full h-1 bg-primary-container/20 rounded-full mt-2">
+<div class="w-3/4 h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+<div class="flex-1 min-w-[120px] bg-secondary-container/10 p-4 rounded-2xl">
+<span class="block text-[10px] font-bold text-on-secondary-container uppercase mb-1">Carbs</span>
+<span class="text-xl font-bold">210g</span>
+<div class="w-full h-1 bg-secondary-container/20 rounded-full mt-2">
+<div class="w-1/2 h-full bg-secondary-container"></div>
+</div>
+</div>
+<div class="flex-1 min-w-[120px] bg-tertiary-container/10 p-4 rounded-2xl">
+<span class="block text-[10px] font-bold text-tertiary-container uppercase mb-1">Fats</span>
+<span class="text-xl font-bold">62g</span>
+<div class="w-full h-1 bg-tertiary-container/20 rounded-full mt-2">
+<div class="w-2/3 h-full bg-tertiary-container"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-8 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50 rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-emerald-600 dark:hover:text-emerald-300 tap-highlight-none active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-semibold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-emerald-600 dark:hover:text-emerald-300 tap-highlight-none active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="text-[10px] font-semibold mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-100 rounded-2xl px-4 py-1 tap-highlight-none active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="text-[10px] font-semibold mt-1">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-emerald-600 dark:hover:text-emerald-300 tap-highlight-none active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-semibold mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

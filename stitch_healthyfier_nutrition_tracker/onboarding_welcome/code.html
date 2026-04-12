@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Welcome to Healthyfier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "surface-tint": "#006c4e",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#fbbc00",
+                    "on-surface-variant": "#3d4943",
+                    "on-primary-fixed": "#002115",
+                    "tertiary-fixed": "#ffdfa0",
+                    "on-secondary-container": "#00627b",
+                    "surface-container-highest": "#e1e3e2",
+                    "surface-container-low": "#f2f4f3",
+                    "surface-container-high": "#e6e9e8",
+                    "inverse-surface": "#2e3131",
+                    "background": "#f8faf9",
+                    "on-tertiary-fixed": "#261a00",
+                    "primary": "#00694c",
+                    "primary-fixed-dim": "#68dbae",
+                    "on-primary-container": "#f5fff7",
+                    "secondary-container": "#88ddff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d8dada",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#e1e3e2",
+                    "secondary-fixed-dim": "#7dd2f3",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bccac1",
+                    "on-secondary-fixed": "#001f29",
+                    "tertiary": "#765700",
+                    "inverse-primary": "#68dbae",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "outline": "#6d7a73",
+                    "on-background": "#191c1c",
+                    "on-surface": "#191c1c",
+                    "tertiary-container": "#956e00",
+                    "secondary": "#006782",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#00513a",
+                    "surface-bright": "#f8faf9",
+                    "surface-container": "#eceeed",
+                    "primary-fixed": "#86f8c9",
+                    "secondary-fixed": "#baeaff",
+                    "inverse-on-surface": "#eff1f0",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008560",
+                    "error": "#ba1a1a",
+                    "surface": "#f8faf9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #00694c 0%, #008560 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-between selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden">
+<!-- Top AppBar (Simplified for Onboarding) -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-transparent">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 rounded-xl primary-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<span class="text-xl font-extrabold text-primary tracking-tight font-headline">Healthyfier</span>
+</div>
+<button class="text-sm font-semibold text-outline hover:text-on-surface transition-colors duration-200">
+            Skip
+        </button>
+</header>
+<main class="flex-1 w-full max-w-lg mx-auto flex flex-col items-center justify-center px-8 pt-16 pb-32 relative">
+<!-- Background Decorative Elements -->
+<div class="absolute top-1/4 left-0 -translate-x-1/2 w-64 h-64 bg-primary-fixed/20 rounded-full blur-3xl -z-10"></div>
+<div class="absolute bottom-1/4 right-0 translate-x-1/2 w-80 h-80 bg-secondary-fixed/20 rounded-full blur-3xl -z-10"></div>
+<!-- Illustration/Hero Image Section -->
+<div class="w-full aspect-square mb-12 relative flex items-center justify-center">
+<div class="absolute inset-0 bg-surface-container-low rounded-[3rem] rotate-3 -z-10"></div>
+<div class="w-full h-full rounded-[3rem] overflow-hidden shadow-2xl shadow-primary/10">
+<img class="w-full h-full object-cover" data-alt="overhead view of a vibrant Mediterranean salad with fresh greens, tomatoes, and feta on a clean white surface with natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGV9CS2qn6x8uib9PSpNhfuMV9xxVZfbttbsnC5WUiVd5o501iSVnTakj5grNAsG925rSgeNqsNEHgK3A5np_6DNLBEbyqkKWZ6F6G1sRQUv1hnyfP0LhdayIq_5Y51qCJ0Mhpd0Yb9WaFr4V1CS8C_rRBtqCRT_qE4xxlmeWyiG9j7m7DvR2XMAhSSXG67OG-7DDeFOriRrA6o4zKYbWWJN78097Y0rrOL11CWbtwZ_5kif3pIXRAv3f-Q0Pkxiyaw_YLdJEtMyuz"/>
+</div>
+<!-- Glassmorphism Floating Badge -->
+<div class="absolute -bottom-6 -right-4 glass-panel p-4 rounded-2xl shadow-xl border border-white/40 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">nutrition</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-outline tracking-widest uppercase">Daily Goal</div>
+<div class="text-sm font-bold text-on-surface">Nutrients Tracked</div>
+</div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="text-center w-full space-y-6">
+<h1 class="text-4xl md:text-5xl font-extrabold text-on-background leading-[1.1] tracking-tight font-headline">
+                Eat Smarter, <br/>
+<span class="text-primary">Live Better</span>
+</h1>
+<p class="text-lg text-outline leading-relaxed px-4 font-body font-medium">
+                Track your meals and get personalized insights into your nutrition journey.
+            </p>
+</div>
+<!-- Progress Indicators -->
+<div class="mt-12 flex gap-2">
+<div class="w-8 h-2 rounded-full primary-gradient"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+</main>
+<!-- Bottom Navigation Layer (Onboarding CTA) -->
+<footer class="fixed bottom-0 w-full max-w-lg mx-auto bg-transparent px-8 pb-12">
+<button class="w-full h-16 primary-gradient text-on-primary rounded-full text-lg font-bold shadow-xl shadow-primary/30 flex items-center justify-center gap-2 active:scale-95 transition-transform duration-200">
+            Next
+            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<div class="mt-8 text-center">
+<p class="text-sm font-medium text-outline">
+                Already have an account? <a class="text-primary font-bold hover:underline" href="#">Log In</a>
+</p>
+</div>
+</footer>
+</body></html>

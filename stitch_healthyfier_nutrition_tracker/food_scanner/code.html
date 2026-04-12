@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healthyfier Food Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#fbbc00",
+                    "secondary-fixed-dim": "#7dd2f3",
+                    "tertiary-container": "#956e00",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-fixed": "#86f8c9",
+                    "surface-container-highest": "#e1e3e2",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#008560",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eceeed",
+                    "surface-container-low": "#f2f4f3",
+                    "on-primary-fixed": "#002115",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8faf9",
+                    "surface": "#f8faf9",
+                    "primary": "#00694c",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d8dada",
+                    "on-background": "#191c1c",
+                    "on-primary-fixed-variant": "#00513a",
+                    "on-surface-variant": "#3d4943",
+                    "on-secondary-container": "#00627b",
+                    "secondary": "#006782",
+                    "on-primary-container": "#f5fff7",
+                    "inverse-primary": "#68dbae",
+                    "on-secondary-fixed": "#001f29",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eff1f0",
+                    "secondary-fixed": "#baeaff",
+                    "surface-tint": "#006c4e",
+                    "surface-variant": "#e1e3e2",
+                    "surface-container-high": "#e6e9e8",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary": "#765700",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "inverse-surface": "#2e3131",
+                    "secondary-container": "#88ddff",
+                    "background": "#f8faf9",
+                    "on-surface": "#191c1c",
+                    "primary-fixed-dim": "#68dbae",
+                    "outline-variant": "#bccac1",
+                    "outline": "#6d7a73",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdfa0",
+                    "on-tertiary-fixed": "#261a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1D9E75, transparent);
+            box-shadow: 0 0 15px #1D9E75;
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            z-index: 20;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .viewfinder-corner {
+            width: 40px;
+            height: 40px;
+            border-color: #1D9E75;
+            position: absolute;
+            z-index: 20;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- Top App Bar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-md">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a smiling young man in minimalist studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXd6ubzqDbGg_Mw06RHPUvney9EF-RJNBmuok69Aq0wuS8uT0uuR7CNDQjxDw-0KFIv8zir_1ZOXztNQfbaoDwdHy7Kks-dxn9_Dr_5FzJrgjJPXqEan1JNNeuyjgHEadtOjp1QgQryogCMe6NqRafM4-QcEbciwnCRWLeBWrFbjbBQd5N1aA9cUVl1lhs6gFcVh0bk6RE7e3vnz2JrmSEIwVivJsmm4I0pYWArGWPaxcBZAJYJ7n5PvYtPXTaT5SLkptiZw_4HpIP"/>
+</div>
+<h1 class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 font-headline tracking-tight">Healthyfier</h1>
+</div>
+<button class="text-emerald-600 dark:text-emerald-400 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Scanner Viewport -->
+<main class="flex-grow pt-16 pb-24 relative flex flex-col bg-black">
+<!-- Viewfinder Area -->
+<div class="relative flex-grow flex items-center justify-center overflow-hidden">
+<!-- Camera Simulation Image -->
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="close-up top-down view of artisanal avocado toast on a rustic ceramic plate in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2JKeLf-Fi6XopM-bff9E-ko0VXcTa-sri5TWs3QusfCmihJw3PSaVbFF3DawdS0dYNw-GosIKvQHi8Eczsja3rImqwFtN19pV8dzAgCtmqa_WjJ4jjNuuTVB5lKGuDmUC-2dkGyYzIefF1BgTSmeS7JxB-1n9_55eHdQngZNiSDZTWN4gKPnoKGgEh5P-rvUvQYO8Qwk9JsDXkdMLsRW9urdJV9VqhOIUKXFKni8BH4kAZNoCyhof_hsLL0oFEPs4d2M23kehQar3"/>
+<!-- Viewfinder Brackets -->
+<div class="relative w-64 h-64 md:w-80 md:h-80">
+<div class="viewfinder-corner top-0 left-0 border-t-4 border-l-4 rounded-tl-2xl"></div>
+<div class="viewfinder-corner top-0 right-0 border-t-4 border-r-4 rounded-tr-2xl"></div>
+<div class="viewfinder-corner bottom-0 left-0 border-b-4 border-l-4 rounded-bl-2xl"></div>
+<div class="viewfinder-corner bottom-0 right-0 border-b-4 border-r-4 rounded-br-2xl"></div>
+<!-- Scanning Line -->
+<div class="scanning-line"></div>
+</div>
+<!-- Overlay Indicators -->
+<div class="absolute top-10 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/40 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/10">
+<div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+<span class="text-white text-sm font-medium tracking-wide uppercase">AI Recognizing...</span>
+</div>
+</div>
+<!-- Analysis Card Overlay -->
+<div class="absolute bottom-0 left-0 w-full p-4 z-30">
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-2xl max-w-2xl mx-auto">
+<!-- Product Identity -->
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-2xl font-extrabold tracking-tight text-on-surface font-headline">Avocado Toast</h2>
+<p class="text-on-surface-variant text-sm mt-1">Whole grain bread, fresh avocado, chili flakes</p>
+</div>
+<div class="bg-emerald-50 dark:bg-emerald-900/20 px-4 py-2 rounded-2xl flex flex-col items-center">
+<span class="text-2xl font-black text-emerald-700 dark:text-emerald-300">320</span>
+<span class="text-[10px] font-bold uppercase text-emerald-600 tracking-widest">Kcal</span>
+</div>
+</div>
+<!-- Nutrition Bento Grid -->
+<div class="grid grid-cols-4 gap-3 mb-8">
+<div class="bg-primary-container/10 p-3 rounded-2xl flex flex-col items-center justify-center">
+<span class="text-primary font-bold text-lg">8g</span>
+<span class="text-[10px] font-bold uppercase text-primary/70 tracking-tighter">Protein</span>
+</div>
+<div class="bg-secondary-container/10 p-3 rounded-2xl flex flex-col items-center justify-center">
+<span class="text-secondary font-bold text-lg">24g</span>
+<span class="text-[10px] font-bold uppercase text-secondary/70 tracking-tighter">Carbs</span>
+</div>
+<div class="bg-tertiary-container/10 p-3 rounded-2xl flex flex-col items-center justify-center">
+<span class="text-tertiary font-bold text-lg">22g</span>
+<span class="text-[10px] font-bold uppercase text-tertiary/70 tracking-tighter">Fat</span>
+</div>
+<div class="bg-outline-variant/10 p-3 rounded-2xl flex flex-col items-center justify-center">
+<span class="text-outline font-bold text-lg">6g</span>
+<span class="text-[10px] font-bold uppercase text-outline/70 tracking-tighter">Fiber</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold py-4 rounded-full shadow-lg hover:scale-[0.98] transition-transform active:duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+                        Add to today's log
+                    </button>
+<button class="w-full text-primary font-semibold text-sm hover:underline decoration-2 underline-offset-4">
+                        Edit manually
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-8 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-md rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-emerald-500 transition-colors scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home_app_logo">home_app_logo</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-200 rounded-2xl px-5 py-2 scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-emerald-500 transition-colors scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-emerald-500 transition-colors scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

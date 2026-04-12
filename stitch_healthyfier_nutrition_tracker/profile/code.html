@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#88ddff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#261a00",
+                    "primary": "#00694c",
+                    "primary-fixed-dim": "#68dbae",
+                    "on-primary-container": "#f5fff7",
+                    "outline-variant": "#bccac1",
+                    "on-secondary-fixed": "#001f29",
+                    "surface-dim": "#d8dada",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#e1e3e2",
+                    "secondary-fixed-dim": "#7dd2f3",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#006c4e",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "tertiary-fixed": "#ffdfa0",
+                    "on-secondary-container": "#00627b",
+                    "surface-container-highest": "#e1e3e2",
+                    "surface-container-low": "#f2f4f3",
+                    "surface-container-high": "#e6e9e8",
+                    "inverse-surface": "#2e3131",
+                    "background": "#f8faf9",
+                    "tertiary-fixed-dim": "#fbbc00",
+                    "on-surface-variant": "#3d4943",
+                    "on-primary-fixed": "#002115",
+                    "secondary-fixed": "#baeaff",
+                    "surface-container": "#eceeed",
+                    "primary-fixed": "#86f8c9",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008560",
+                    "error": "#ba1a1a",
+                    "surface": "#f8faf9",
+                    "inverse-on-surface": "#eff1f0",
+                    "outline": "#6d7a73",
+                    "tertiary": "#765700",
+                    "inverse-primary": "#68dbae",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary-container": "#956e00",
+                    "secondary": "#006782",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#00513a",
+                    "surface-bright": "#f8faf9",
+                    "on-background": "#191c1c",
+                    "on-surface": "#191c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-emerald-50/80 dark:bg-zinc-950/80 backdrop-blur-md flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary-container/20">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="portrait of a young man with a friendly expression in a bright natural light setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLLm8wVRpLtnSFtGr1TcYhRbyOIqgyE-3veZUXJHv2BHDekMY72_PDVna0jr4NGQisvqHnb7xvrGabbafe_DBWAC3-FaoclF1HrAeTlnEKzcrwnwN50bJ6IbKS3haVExXxU3aPOX7kmymnXtBcb5SkNrnWmMEvKm8Yl2UiRbgG3-m0NGkx7J4Wz_nqXa6DCZ67kK01DB3la3Rna7sNyajii5e5CEtJ1BjvuAQ6ZYkUw8vYu_bMkHJU9FNVByYn8uMfIcuQZzUl7TRp"/>
+</div>
+<span class="text-xl font-bold text-emerald-900 dark:text-emerald-50 font-['Plus_Jakarta_Sans'] tracking-tight">Healthyfier</span>
+</div>
+<button class="text-zinc-500 dark:text-zinc-400 hover:opacity-80 transition-opacity scale-95 active:duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Profile Header -->
+<section class="flex flex-col items-center text-center space-y-2">
+<div class="relative">
+<div class="w-28 h-28 rounded-full overflow-hidden border-4 border-white shadow-sm">
+<img alt="Alex" class="w-full h-full object-cover" data-alt="Close up portrait of Alex, a fit young man looking confident in a casual athletic shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-GUoXdMDHlaB0O3SKIoZIEJTb6ACZxaJFkf0yc-ArF2z28kNGNbepCJsIdM_hlh63Hgupdv_YsoxMQfomD_1dkgvnEAOhrgTZQyShWO4ZYWkNk4OmX3DpRKvXk835ohfm3Lkr5XptvA8wgMl2x2HfttfJwf4fjs_C6JcQyEekzFtSJEISz79Pl9510Te_a0QXF_WaHE_gR6b_QXTNlCo6A2pFZUXI1DFbRZW7EBBwblOBFvWl6w_f2FF-OfV_xsR92rwrNEZfppIW"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</div>
+</div>
+<div>
+<h1 class="text-2xl font-extrabold tracking-tight text-on-surface">Alex</h1>
+<p class="text-on-surface-variant text-sm font-medium">alex.fitness@healthmail.com</p>
+</div>
+</section>
+<!-- Health Stats (Bento Style) -->
+<section class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl text-center space-y-1">
+<span class="block text-xs font-bold text-primary tracking-widest uppercase">WEIGHT</span>
+<span class="block text-lg font-extrabold text-on-surface">74<span class="text-sm font-medium ml-0.5">kg</span></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl text-center space-y-1">
+<span class="block text-xs font-bold text-primary tracking-widest uppercase">HEIGHT</span>
+<span class="block text-lg font-extrabold text-on-surface">182<span class="text-sm font-medium ml-0.5">cm</span></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl text-center space-y-1">
+<span class="block text-xs font-bold text-primary tracking-widest uppercase">AGE</span>
+<span class="block text-lg font-extrabold text-on-surface">28<span class="text-sm font-medium ml-0.5">yrs</span></span>
+</div>
+</section>
+<!-- Health Goals Section -->
+<section class="space-y-4">
+<h2 class="text-lg font-bold text-on-surface pl-1">Health Goals</h2>
+<div class="bg-surface-container-lowest border border-outline-variant/15 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Daily Calorie Goal</p>
+<p class="text-xs text-on-surface-variant">Maintenance level</p>
+</div>
+</div>
+<span class="text-sm font-extrabold text-primary">2,450 kcal</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Protein Target</p>
+<p class="text-xs text-on-surface-variant">Muscle support</p>
+</div>
+</div>
+<span class="text-sm font-extrabold text-on-secondary-container">160g</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Water Goal</p>
+<p class="text-xs text-on-surface-variant">Optimal hydration</p>
+</div>
+</div>
+<span class="text-sm font-extrabold text-tertiary">3.2L</span>
+</div>
+</div>
+</section>
+<!-- Account Settings Section -->
+<section class="space-y-4">
+<h2 class="text-lg font-bold text-on-surface pl-1">Account Settings</h2>
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="person_outline">person_outline</span>
+<span class="text-sm font-medium text-on-surface">Edit Profile</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="notifications_none">notifications_none</span>
+<span class="text-sm font-medium text-on-surface">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="lock_outline">lock_outline</span>
+<span class="text-sm font-medium text-on-surface">Privacy</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-container-high transition-colors text-left border-b-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="language">language</span>
+<span class="text-sm font-medium text-on-surface">Language</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-xs font-bold text-primary">English</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Support Section -->
+<section class="space-y-4">
+<h2 class="text-lg font-bold text-on-surface pl-1">Support</h2>
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="help_outline">help_outline</span>
+<span class="text-sm font-medium text-on-surface">Help Center</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="rate_review">rate_review</span>
+<span class="text-sm font-medium text-on-surface">Feedback</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-5 py-4 hover:bg-error/5 transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error" data-icon="logout">logout</span>
+<span class="text-sm font-bold text-error">Logout</span>
+</div>
+</button>
+</div>
+</section>
+<footer class="text-center pb-12">
+<p class="text-[10px] font-bold tracking-widest text-outline-variant uppercase">Healthyfier v2.4.0 • 2024</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md rounded-t-[2rem] shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] z-50">
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 px-5 py-2 hover:bg-emerald-50 dark:hover:bg-zinc-800 rounded-full scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 px-5 py-2 hover:bg-emerald-50 dark:hover:bg-zinc-800 rounded-full scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium mt-1">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 px-5 py-2 hover:bg-emerald-50 dark:hover:bg-zinc-800 rounded-full scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium mt-1">Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 rounded-full px-5 py-2 scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

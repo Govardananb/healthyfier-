@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only read/write their own profile document
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      // Users can only read/write their own meals sub-collection
+      match /meals/{mealId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      
+      // Users can only read/write their own weight sub-collection
+      match /weightLog/{date} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}
