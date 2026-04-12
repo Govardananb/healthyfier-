@@ -6,6 +6,15 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none; /* Disable long-press context menus on iOS */
+  -webkit-user-select: none;   /* Disable accidental text selection */
+  user-select: none;
+  touch-action: manipulation;  /* Disable double-tap to zoom */
+}
+
+input, textarea {
+  -webkit-user-select: auto;
+  user-select: auto;
 }
 
 html {

@@ -14,7 +14,10 @@ export default function BottomNav() {
 
   return (
     <nav className="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-md rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-50">
-      <div className="flex justify-around items-center px-4 pt-2 pb-8 max-w-screen-xl mx-auto">
+      <div 
+        className="flex justify-around items-center px-4 pt-2 max-w-screen-xl mx-auto"
+        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 1.2rem)' }}
+      >
         {navItems.map(({ href, icon, label }) => {
           const active = pathname === href;
           return (
